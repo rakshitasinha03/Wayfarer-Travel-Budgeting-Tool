@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A tool designed to help people budget and plan trips">
+  <title>Wayfarer — Travel Budgeting Tool</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+    <body class="logged-out">
+  <section id="loginScreen" class="login-screen">
+    <form id="loginForm" class="login-card">
+      <a class="brand login-brand" href="#" aria-label="Wayfarer">
+        <span class="brand-icon">✈</span>
+        <span>wayfarer<span class="brand-dot">.</span></span>
+      </a>
+
+      <p class="eyebrow">WELCOME BACK</p>
+      <h1>Ready for your next adventure?</h1>
+      <p class="subheading">Sign in to continue to your travel planner.</p>
+
+      <label class="field">
+        Email address
+        <input id="loginEmail" type="email" placeholder="you@example.com" required>
+      </label>
+
+      <label class="field">
+        Password
+        <input id="loginPassword" type="password" placeholder="Enter your password" required>
+      </label>
+
+      <p id="loginError" class="form-error" aria-live="polite"></p>
+      <button class="button button-primary login-submit" type="submit">Sign in →</button>
+      <p class="login-note">Demo login: enter any valid email and a password.</p>
+    </form>
+  </section>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Wayfarer dashboard">
+        <span class="brand-icon">✈</span>
+        <span>wayfarer<span class="brand-dot">.</span></span>
+      </a>
+
+      <p class="nav-label">WORKSPACE</p>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-section="dashboard"><span>▦</span> Dashboard</button>
+        <button class="nav-link" data-section="trips"><span>🧳</span> My trips</button>
+        <button class="nav-link" data-section="itinerary"><span>◷</span> Itinerary</button>
+        <button class="nav-link" data-section="budget"><span>◈</span> Budget &amp; expenses</button>
+        <button class="nav-link" data-section="favorites"><span>♡</span> Favorite trips</button>
+      </nav>
+
+      <div class="sidebar-tip">
+        <span class="tip-icon">🌍</span>
+        <strong>Make every trip count</strong>
+        <p>Great adventures start with a little planning.</p>
+      </div>
+
+      <div class="profile">
+        <div class="avatar">W</div>
+        <div><strong>My travel space</strong><small>Personal planner</small></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-icon">✈</span> wayfarer<span class="brand-dot">.</span></div>
+        <div class="topbar-note"><span class="status-dot"></span> Your next adventure awaits</div>
+        <button class="button button-primary button-small" data-action="new-trip">＋ <span>New trip</span></button>
+        <button class="button button-quiet button-small" data-action="logout">Log out</button>
+      </header>
+
+      <div class="page-content">
+        <section id="dashboard" class="page-section active">
+          <div class="welcome-row">
+            <div>
+              <p class="eyebrow">YOUR TRAVEL OVERVIEW</p>
+              <h1>Good plans, great journeys <span>✦</span></h1>
+              <p class="subheading">Keep your trips, plans, and spending all in one place.</p>
+            </div>
+            <div class="welcome-illustration" aria-hidden="true">☁️ &nbsp; ✈️ &nbsp; 🌤️</div>
+          </div>
+
+          <div class="stats-grid" id="dashboardStats"></div>
+
+          <div class="section-heading">
+            <div><p class="eyebrow">YOUR PLANS</p><h2>Recent trips</h2></div>
+            <button class="text-button" data-section-link="trips">View all trips <span>→</span></button>
+          </div>
+          <div class="trip-grid" id="recentTrips"></div>
+        </section>
+
+        <section id="trips" class="page-section">
+          <div class="section-heading page-heading">
+            <div><p class="eyebrow">ALL YOUR ADVENTURES</p><h1>My trips</h1><p class="subheading">Plan ahead, stay organized, and make room for the unexpected.</p></div>
+            <button class="button button-primary" data-action="new-trip">＋ Create a trip</button>
+          </div>
+          <div class="toolbar">
+            <label class="search-box"><span>⌕</span><input id="tripSearch" type="search" placeholder="Search trips or destinations…" aria-label="Search trips"></label>
+            <select id="tripFilter" aria-label="Filter trips">
+              <option value="all">All trips</option>
+              <option value="upcoming">Upcoming</option>
+              <option value="ongoing">Ongoing</option>
+              <option value="completed">Completed</option>
+            </select>
+            <label class="favorite-toggle"><input id="favoriteOnly" type="checkbox"> <span>♡ Favorites only</span></label>
+          </div>
+          <div class="trip-grid" id="allTrips"></div>
+        </section>
+
+        <section id="itinerary" class="page-section">
+          <div class="section-heading page-heading">
+            <div><p class="eyebrow">MAKE THE MOST OF EVERY DAY</p><h1>Itinerary</h1><p class="subheading">A little structure, plenty of room to explore.</p></div>
+            <button class="button button-primary" data-action="new-itinerary">＋ Add activity</button>
+          </div>
+          <div class="toolbar">
+            <select id="itineraryTripFilter" aria-label="Filter itinerary by trip"></select>
+          </div>
+          <div id="itineraryList"></div>
+        </section>
+
+        <section id="budget" class="page-section">
+          <div class="section-heading page-heading">
+            <div><p class="eyebrow">SPEND WITH CONFIDENCE</p><h1>Budget &amp; expenses</h1><p class="subheading">Know where your travel money is going.</p></div>
+            <button class="button button-primary" data-action="new-expense">＋ Add expense</button>
+          </div>
+          <div class="toolbar">
+            <select id="budgetTripSelect" aria-label="Select trip budget"></select>
+          </div>
+          <div id="budgetContent"></div>
+        </section>
+
+        <section id="favorites" class="page-section">
+          <div class="section-heading page-heading">
+            <div><p class="eyebrow">SAVED FOR LATER</p><h1>Favorite trips <span class="title-heart">♥</span></h1><p class="subheading">Your most-loved travel plans, all together.</p></div>
+          </div>
+          <div class="trip-grid" id="favoriteTrips"></div>
+        </section>
+      </div>
+    </main>
+  </div>0
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="tripDialog" class="app-dialog">
+    <form id="tripForm" class="dialog-form">
+      <div class="dialog-heading"><div><p class="eyebrow">YOUR NEXT ADVENTURE</p><h2 id="tripDialogTitle">Create a trip</h2></div><button type="button" class="icon-button" data-close="tripDialog" aria-label="Close">✕</button></div>
+      <input type="hidden" id="tripId">
+      <div class="form-grid">
+        <label class="field full">Trip name<input id="tripName" required maxlength="60" placeholder="e.g. Summer in Lisbon"></label>
+        <label class="field full">Destination<input id="tripDestination" required maxlength="80" placeholder="City, country"></label>
+        <label class="field">Departure date<input id="tripStart" type="date" required></label>
+        <label class="field">Return date<input id="tripEnd" type="date" required></label>
+        <label class="field">Travelers<input id="tripTravelers" type="number" min="1" max="50" value="1" required></label>
+        <label class="field">Estimated budget (₹)<input id="tripBudget" type="number" min="0" step="0.01" value="0" required></label>
+        <label class="field full">Trip notes<textarea id="tripDescription" rows="3" maxlength="400" placeholder="What are you looking forward to?"></textarea></label>
+      </div>
+      <p class="form-error" id="tripError"></p>
+      <div class="dialog-actions"><button type="button" class="button button-quiet" data-close="tripDialog">Cancel</button><button type="submit" class="button button-primary">Save trip</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="itineraryDialog" class="app-dialog">
+    <form id="itineraryForm" class="dialog-form">
+      <div class="dialog-heading"><div><p class="eyebrow">PLAN YOUR DAY</p><h2 id="itineraryDialogTitle">Add an activity</h2></div><button type="button" class="icon-button" data-close="itineraryDialog" aria-label="Close">✕</button></div>
+      <input type="hidden" id="itineraryId">
+      <div class="form-grid">
+        <label class="field full">Trip<select id="itineraryTrip" required></select></label>
+        <label class="field full">Activity or place<input id="activityName" required maxlength="80" placeholder="e.g. Visit the old town"></label>
+        <label class="field">Date<input id="activityDate" type="date" required></label>
+        <label class="field">Estimated cost (₹)<input id="activityCost" type="number" min="0" step="0.01" value="0" required></label>
+        <label class="field">Start time<input id="activityStart" type="time"></label>
+        <label class="field">End time<input id="activityEnd" type="time"></label>
+        <label class="field full">Location<input id="activityLocation" maxlength="100" placeholder="Address or area"></label>
+        <label class="field full">Description<textarea id="activityDescription" rows="3" maxlength="300" placeholder="Add a few helpful details"></textarea></label>
+      </div>
+      <p class="form-error" id="itineraryError"></p>
+      <div class="dialog-actions"><button type="button" class="button button-quiet" data-close="itineraryDialog">Cancel</button><button type="submit" class="button button-primary">Save activity</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="expenseDialog" class="app-dialog">
+    <form id="expenseForm" class="dialog-form">
+      <div class="dialog-heading"><div><p class="eyebrow">KEEP TRACK AS YOU GO</p><h2 id="expenseDialogTitle">Add an expense</h2></div><button type="button" class="icon-button" data-close="expenseDialog" aria-label="Close">✕</button></div>
+      <input type="hidden" id="expenseId">
+      <div class="form-grid">
+        <label class="field full">Trip<select id="expenseTrip" required></select></label>
+        <label class="field">Category<select id="expenseCategory" required>
+          <option>Transportation</option><option>Accommodation</option><option>Food</option><option>Shopping</option><option>Activities</option><option>Miscellaneous</option>
+        </select></label>
+        <label class="field">Amount (₹)<input id="expenseAmount" type="number" min="0.01" step="0.01" required placeholder="0.00"></label>
+        <label class="field full">Description<input id="expenseDescription" required maxlength="100" placeholder="e.g. Train tickets"></label>
+      </div>
+      <p class="form-error" id="expenseError"></p>
+      <div class="dialog-actions"><button type="button" class="button button-quiet" data-close="expenseDialog">Cancel</button><button type="submit" class="button button-primary">Save expense</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="detailsDialog" class="app-dialog details-dialog">
+    <div class="dialog-form">
+      <div class="dialog-heading"><div><p class="eyebrow">TRIP DETAILS</p><h2 id="detailsTitle">Your trip</h2></div><button type="button" class="icon-button" data-close="detailsDialog" aria-label="Close">✕</button></div>
+      <div id="tripDetails"></div>
+      <div class="dialog-actions detail-actions"><button class="button button-quiet" data-action="print-trip">⎙ Print</button><button class="button button-quiet" data-action="share-trip">↗ Share</button><button class="button button-primary" data-action="edit-current-trip">Edit trip</button></div>
+    </div>
+  </dialog>
+
+  <div id="printArea" class="print-area"></div>
+</body>
+</html>
