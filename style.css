@@ -12,6 +12,8 @@
   --shadow: 0 8px 26px rgba(32, 57, 84, .07);
 }
 
+/* it works as storeage box with colour and colour code*/
+
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--canvas); color: var(--ink); font-family: "DM Sans", sans-serif; font-size: 14px; }
 button, input, select, textarea { font: inherit; }
